@@ -190,6 +190,33 @@ services:
     networks:
       - sismos-network
 
+  jupyter:
+    build:
+      context: ./notebooks
+      dockerfile: Dockerfile.jupyter
+    command:
+      - start-notebook.py
+      - --ServerApp.allow_origin=https://colab.research.google.com
+      - --ServerApp.port_retries=0
+      - --ServerApp.disable_check_xsrf=True
+    environment:
+      POSTGRES_HOST: almacenamiento
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-observatorio}
+      POSTGRES_USER: ${POSTGRES_USER:-observatorio}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (copy .env.example)}
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN:-observatorio}
+    ports:
+      - "127.0.0.1:${JUPYTER_PORT:-8888}:8888"
+    volumes:
+      - ./notebooks:/home/jovyan/work
+    depends_on:
+      almacenamiento:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - sismos-network
+
 volumes:
   kafka_data:
   postgres_data:

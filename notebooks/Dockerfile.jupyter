@@ -1,0 +1,9 @@
+FROM quay.io/jupyter/scipy-notebook:python-3.11
+
+RUN pip install --no-cache-dir \
+    psycopg2-binary \
+    sqlalchemy \
+    asyncpg \
+    jupyter_http_over_ws \
+    && jupyter server extension enable --py jupyter_http_over_ws || true
+
