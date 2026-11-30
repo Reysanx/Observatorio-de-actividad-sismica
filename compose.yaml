@@ -141,6 +141,8 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-observatorio}
       POSTGRES_USER: ${POSTGRES_USER:-observatorio}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (copy .env.example)}
+    ports:
+      - "127.0.0.1:5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./backend/db/init.sql:/docker-entrypoint-initdb.d/001-init.sql:ro
