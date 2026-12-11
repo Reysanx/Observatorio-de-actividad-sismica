@@ -135,6 +135,19 @@
   color: var(--text-primary);
 }
 
+:where(.page-shell) .dashboard-link {
+  border-color: var(--border-default);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+:where(.page-shell) .dashboard-link:hover {
+  border-color: var(--accent);
+  background: var(--surface-high);
+  color: var(--accent);
+}
+
 :where(.page-shell) .scope-button--active {
   border-color: var(--border-subtle);
   background: var(--surface-high);

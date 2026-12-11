@@ -88,6 +88,26 @@ Usa solo el origen HTTPS, sin `/api/v1`, ruta adicional ni barra final. Guarda l
 
 El primer deploy fallará si se ejecuta antes de definir `NGROK_API_URL`; configura la variable y vuelve a lanzarlo.
 
+### Publicar también el cuadro de mando HTML
+
+El botón **Cuadro de mando** del frontend abre `/dashboard_sismos_2026.html` en el mismo sitio. Angular ya copia todos los archivos de `frontend/public` al directorio publicado por Netlify, así que no hace falta crear otro sitio ni cambiar `netlify.toml`.
+
+1. Ejecuta el cuaderno localmente; su celda de exportación guarda el HTML actualizado en `frontend/public/dashboard_sismos_2026.html`. Si lo ejecutas en Colab, descarga el HTML y cópialo a esa ruta en tu clon local.
+2. Comprueba que el archivo existe y añádelo al commit que vas a publicar:
+
+   ```powershell
+   Test-Path frontend/public/dashboard_sismos_2026.html
+   git add frontend/public/dashboard_sismos_2026.html
+   git add BestdashboardSismosAlexander.ipynb frontend/src/app/app.html frontend/src/app/app-theme.css docs/deployment-netlify-ngrok.md
+   git commit -m "Publica cuadro de mando sísmico en Netlify"
+   git push
+   ```
+
+3. El push activa el deploy de Netlify conectado a GitHub. El build sigue necesitando `NGROK_API_URL` como variable de entorno, aunque el HTML estático no consulta la API.
+4. Cuando el deploy termine, comprueba tanto el enlace del encabezado como `https://<nombre-del-sitio>.netlify.app/dashboard_sismos_2026.html`.
+
+El HTML autónomo incluye los eventos sísmicos con los que se generó y sus filtros se ejecutan en el navegador. Al publicarlo, esos datos serán públicos; no incluyas credenciales ni la URI de Supabase en el HTML.
+
 ## 5. Verificar el despliegue
 
 1. Comprueba `https://<origen-https-de-ngrok>/api/v1/health`; debe devolver JSON de estado.
